@@ -29,7 +29,7 @@ export const experiencesEn = [
         title: "Fullstack Developer",
         logoUrl: "./esso-idp.jpg",
         start: "Aug 2023",
-        end: "Dec 2024",
+        end: "Jun 2024",
         description: "Spearheaded the digital transformation for the educational platform. \\n• Developed a custom Content Management System (CMS) enabling administrators to seamlessly manage academic resources. \\n• Integrated secure user authentication and role-based access controls. \\n• Improved overall site accessibility and mobile responsiveness, increasing mobile user retention by 20%."
     },
     {
