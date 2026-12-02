@@ -23,7 +23,7 @@ const WakatimeGitStats: React.FC<WakatimeGitStatsProps> = () => {
   return (
     <section id="stats" className="font-poppins py-6">
       <BlurFade delay={BLUR_FADE_DELAY * 11}>
-        <div className="space-y-2 mb-8">
+        <div data-reveal className="space-y-2 mb-8">
           <span className="text-xs font-semibold uppercase tracking-widest text-blue-500">
             {t("stats.badge")}
           </span>
