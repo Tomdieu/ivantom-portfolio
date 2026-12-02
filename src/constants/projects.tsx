@@ -56,6 +56,44 @@ export { slugify as slugifyProject }
 
 export const projectsData: ProjectType[] = [
   {
+    title: "NameGen",
+    description:
+      "A combinatoric letter permutations & phonetic name generator designed to create unique combination of words and names from the alphabet with customizable slot constraints, batch controls, and flow modes.",
+    tags: [
+      {
+        label: "NextJs",
+      },
+      {
+        label: "TypeScript",
+        icon: <DiJavascript1 size={16} />,
+      },
+      {
+        label: "React",
+        icon: <DiReact size={16} />,
+      },
+      {
+        label: "Tailwind CSS",
+      },
+      {
+        label: "Combinatorics Engine",
+      },
+    ],
+    image: "/namegen.png",
+    dates: "Sep 2026",
+    links: [
+      {
+        label: "Github",
+        href: "https://github.com/Tomdieu/namegen",
+        icon: <GitHubLogoIcon />,
+      },
+      {
+        label: "Preview",
+        href: "https://namegen-phi.vercel.app/",
+        icon: <Globe size={16} />,
+      },
+    ],
+  },
+  {
     title: "JoyFund",
     description:
       "A mobile-first healthcare crowdfunding platform that digitises Cameroon's traditional Njangi solidarity culture. Donors create milestone-based campaigns (birthdays, weddings), friends contribute via MTN MoMo or Orange Money, and funds are disbursed as care vouchers directly to partner hospitals — enabling transparent, fraud-proof healthcare funding across 6 user portals with a voucher-based escrow mechanism.",
@@ -102,7 +140,7 @@ export const projectsData: ProjectType[] = [
         label: "WebSockets",
       },
     ],
-    image: "/joyfund-logo.jpeg",
+    image: "/joyfund.png",
     dates: "Feb 2026 - May 2026",
     links: [
       {
@@ -142,7 +180,7 @@ export const projectsData: ProjectType[] = [
         label: "Prisma",
       },
     ],
-    image: "/time.png",
+    image: "/trixly.png",
     dates: "Jan 2026 - Mar 2026",
     links: [
       {
@@ -463,7 +501,7 @@ export const projectsData: ProjectType[] = [
         icon: <DiReact size={16} />,
       },
     ],
-    image: "/ongolaphone.svg",
+    image: "/ongolaphone.png",
     dates: "Jul 2024 - Oct 2024",
     links: [
       {
@@ -517,7 +555,7 @@ export const projectsData: ProjectType[] = [
         label: "Microiservices",
       },
     ],
-    image: "/wikiculture.jpeg",
+    image: "/wikiculture.png",
     dates: "Jan 2024 - Jun 2024",
     links: [
       {
@@ -683,7 +721,7 @@ export const projectsData: ProjectType[] = [
       { label: "Position Stack" },
       { label: "Geoapify" },
     ],
-    image: "/trix.png",
+    image: "/nv-trix.png",
     links: [
       {
         label: "Preview",
