@@ -15,7 +15,7 @@ const Experiences = () => {
     <section id="work-experience" className="py-12">
       <div className="space-y-6">
         <BlurFade delay={BLUR_FADE_DELAY * 5}>
-          <div className="space-y-2">
+          <div data-reveal className="space-y-2">
             <span className="text-xs font-semibold uppercase tracking-widest text-blue-500">
               {t("experiences.badge")}
             </span>
@@ -28,18 +28,20 @@ const Experiences = () => {
         <div className="space-y-1">
           {experiences.map((work, id) => (
             <BlurFade key={`${work.company}-${id}`} delay={BLUR_FADE_DELAY * 6 + id * 0.05}>
-              <ResumeCard
-                experience={{
-                  logoUrl: work.logoUrl,
-                  altText: work.company,
-                  title: work.company,
-                  subtitle: work.title,
-                  href: work.href,
-                  badges: work.badges,
-                  period: `${work.start} - ${work.end ?? t("experiences.present")}`,
-                  description: work.description,
-                }}
-              />
+              <div data-reveal="left">
+                <ResumeCard
+                  experience={{
+                    logoUrl: work.logoUrl,
+                    altText: work.company,
+                    title: work.company,
+                    subtitle: work.title,
+                    href: work.href,
+                    badges: work.badges,
+                    period: `${work.start} - ${work.end ?? t("experiences.present")}`,
+                    description: work.description,
+                  }}
+                />
+              </div>
             </BlurFade>
           ))}
         </div>
