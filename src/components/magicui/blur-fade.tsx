@@ -1,21 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useInView,
-  UseInViewOptions,
-  Variants,
-} from "framer-motion";
+import { useGSAP } from "@gsap/react";
+import { gsap, ScrollTrigger } from "@/lib/gsap";
 
-// Workaround for framer-motion typing mismatch with certain TypeScript
-// versions. Alias motion.div to `MotionDiv` with `any` so we can pass
-// regular HTML props like `className`.
-const MotionDiv: any = motion.div;
-const MotionPresence: any = AnimatePresence;
-
-type MarginType = UseInViewOptions["margin"];
+type MarginType = string;
 
 interface BlurFadeProps {
   children: React.ReactNode;
@@ -44,30 +33,75 @@ export default function BlurFade({
   blur = "6px",
 }: BlurFadeProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const inViewResult = useInView(ref as React.RefObject<Element>, { once: true, margin: inViewMargin });
-  const isInView = !inView || inViewResult;
-  const defaultVariants: Variants = {
-    hidden: { y: yOffset, opacity: 0, filter: `blur(${blur})` },
-    visible: { y: -yOffset, opacity: 1, filter: `blur(0px)` },
-  };
-  const combinedVariants = variant || defaultVariants;
+
+  const hiddenY = variant?.hidden?.y ?? yOffset;
+  const visibleY = variant?.visible?.y ?? -yOffset;
+
+  useGSAP(
+    () => {
+      const el = ref.current;
+      if (!el) return;
+
+      // On the home page, PortfolioAnimations owns the reveal choreography.
+      // Skip this animation to avoid double-hiding/double-animating elements.
+      if (el.closest("[data-portfolio-animations]")) {
+        return;
+      }
+
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (prefersReducedMotion) {
+        gsap.set(el, { autoAlpha: 1, y: visibleY });
+        return;
+      }
+
+      gsap.set(el, {
+        autoAlpha: 0,
+        y: hiddenY,
+        willChange: "transform, opacity",
+      });
+
+      const animationProps = {
+        autoAlpha: 1,
+        y: visibleY,
+        duration,
+        delay: 0.04 + delay,
+        ease: "power3.out",
+        clearProps: "willChange",
+      };
+
+      if (inView) {
+        gsap.to(el, {
+          ...animationProps,
+          scrollTrigger: {
+            trigger: el,
+            start: `top bottom${inViewMargin.startsWith("-") ? inViewMargin : `-=${inViewMargin}`}`,
+            once: true,
+          },
+        });
+      } else {
+        gsap.to(el, animationProps);
+      }
+    },
+    {
+      scope: ref,
+      dependencies: [
+        delay,
+        duration,
+        yOffset,
+        inView,
+        inViewMargin,
+        hiddenY,
+        visibleY,
+      ],
+    }
+  );
+
   return (
-    <MotionPresence>
-      <MotionDiv
-        ref={ref}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        exit="hidden"
-        variants={combinedVariants}
-        transition={{
-          delay: 0.04 + delay,
-          duration,
-          ease: "easeOut",
-        }}
-        className={className}
-      >
-        {children}
-      </MotionDiv>
-      </MotionPresence>
+    <div ref={ref} className={className}>
+      {children}
+    </div>
   );
 }
