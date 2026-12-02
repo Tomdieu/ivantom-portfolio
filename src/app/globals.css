@@ -160,5 +160,16 @@
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+}
+
+/* GSAP restores visibility through autoAlpha. Keep content hidden until then
+   only when JS is available and the user has not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal],
+  .js [data-hero],
+  .js [data-chip] {
+    visibility: hidden;
   }
 }
