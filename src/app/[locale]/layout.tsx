@@ -175,6 +175,12 @@ export default async function RootLayout({
       translate={"no"}
     >
       <head>
+        {/* Must run before first paint so GSAP can reveal hidden elements. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "document.documentElement.classList.add('js');",
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
