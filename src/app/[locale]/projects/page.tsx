@@ -2,6 +2,7 @@ import { Metadata } from "next"
 import Link from "next/link"
 import { projectsData, getProjectSlug } from "@/constants/projects"
 import Header from "@/components/_header/Header"
+import PortfolioAnimations from "@/components/portfolio-animations"
 import { getI18n } from "@/locales/server"
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default async function ProjectsPage() {
   };
 
   return (
+    <PortfolioAnimations>
     <div className="min-h-screen flex flex-col">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
@@ -51,7 +53,7 @@ export default async function ProjectsPage() {
           </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div data-reveal className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {projectsData.map((project) => (
             <Link
               key={project.title}
@@ -98,5 +100,6 @@ export default async function ProjectsPage() {
         </div>
       </main>
     </div>
+    </PortfolioAnimations>
   )
 }
