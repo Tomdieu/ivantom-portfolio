@@ -84,7 +84,7 @@ const Skills = () => {
     <section id="skills" className="py-12">
       <div className="space-y-8">
         <BlurFade delay={BLUR_FADE_DELAY * 9}>
-          <div className="space-y-2">
+          <div data-reveal className="space-y-2">
             <span className="text-xs font-semibold uppercase tracking-widest text-blue-500">
               {t('skills.badge')}
             </span>
@@ -100,15 +100,16 @@ const Skills = () => {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {skillCategories.map((category, catIdx) => (
             <BlurFade key={category.name} delay={BLUR_FADE_DELAY * 10 + catIdx * 0.08}>
-              <div className="rounded-xl border border-border bg-card p-5 space-y-4 h-full hover:border-border/80 hover:shadow-sm transition-all">
+              <div data-skill-group className="rounded-xl border border-border bg-card p-5 space-y-4 h-full hover:border-border/80 hover:shadow-sm transition-all">
                 <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider">
                   {t(`skills.category.${category.id}` as Parameters<typeof t>[0])}
                 </h3>
                 <div className="flex flex-wrap gap-2.5">
                   {category.skills.map((skill) => (
                     <span
+                      data-chip
                       key={skill.name}
-                      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium transition-all hover:scale-105 ${category.color}`}
+                      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium ${category.color}`}
                     >
                       <skill.icon className="w-3.5 h-3.5" />
                       {skill.name}
@@ -135,7 +136,7 @@ const Skills = () => {
             };
             return (
               <BlurFade key={level.level} delay={BLUR_FADE_DELAY * 10 + idx * 0.08}>
-                <div className="rounded-xl border border-border bg-card p-5 space-y-3">
+                <div data-skill-group className="rounded-xl border border-border bg-card p-5 space-y-3">
                   <div className="flex items-center gap-2">
                     <span className={`w-2 h-2 rounded-full ${dotColors[level.level]}`} />
                     <h3 className="text-sm font-semibold uppercase tracking-wider">
@@ -145,8 +146,9 @@ const Skills = () => {
                   <div className="flex flex-wrap gap-2">
                     {level.technologies.map((tech) => (
                       <span
+                        data-chip
                         key={tech}
-                        className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium transition-all hover:scale-105 ${levelColors[level.level]}`}
+                        className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium ${levelColors[level.level]}`}
                       >
                         {tech}
                       </span>
