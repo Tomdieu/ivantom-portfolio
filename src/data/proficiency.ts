@@ -18,6 +18,6 @@ export const proficiencyData: ProficiencyLevel[] = [
   {
     level: "familiar",
     label: "Familiar",
-    technologies: ["React Native", "AWS", "GraphQL", "MapLibre/Mapbox"],
+    technologies: ["React Native", "AWS", "MapLibre/Mapbox"],
   },
 ];
