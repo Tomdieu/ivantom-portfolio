@@ -1,5 +1,16 @@
 export const experiencesEn = [
     {
+        company: "LocalHost Academy",
+        href: "https://localhost-academy.com/",
+        badges: ["Part-time"],
+        location: "Remote",
+        title: "Forex Trainer",
+        logoUrl: "./localhost_academy.png",
+        start: "Dec 2026",
+        end: "Present",
+        description: "Delivering forex trading training and mentoring students through practical market analysis, risk management, and disciplined trading strategies."
+    },
+    {
         company: "Durable Impact",
         href: "https://durableimpact.org/",
         badges: ["Full-time"],
@@ -46,6 +57,17 @@ export const experiencesEn = [
 ];
 
 export const experiencesFr = [
+    {
+        company: "LocalHost Academy",
+        href: "https://localhost-academy.com/",
+        badges: ["Temps partiel"],
+        location: "Distanciel",
+        title: "Formateur Forex",
+        logoUrl: "./localhost_academy.png",
+        start: "Déc 2026",
+        end: "Présent",
+        description: "Formation et accompagnement des étudiants en trading forex à travers l'analyse pratique du marché, la gestion des risques et des stratégies de trading disciplinées."
+    },
     {
         company: "Durable Impact",
         href: "https://durableimpact.org/",
