@@ -7,6 +7,7 @@ import { projectsData, getProjectBySlug, getProjectSlug } from "@/constants/proj
 import { caseStudiesData, type CaseStudyType } from "@/data/case-studies"
 import { getI18n } from "@/locales/server"
 import Header from "@/components/_header/Header"
+import PortfolioAnimations from "@/components/portfolio-animations"
 import JoyFundCaseStudy from "@/components/_case_studies/JoyFundCaseStudy"
 import ClassConnectCaseStudy from "@/components/_case_studies/ClassConnectCaseStudy"
 import OngolaPhoneCaseStudy from "@/components/_case_studies/OngolaPhoneCaseStudy"
@@ -279,10 +280,11 @@ export default async function ProjectPage({ params }: Props) {
   }
 
   return (
+    <PortfolioAnimations>
     <div className="min-h-screen flex flex-col">
       <Header />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      <div className="container mx-auto max-w-4xl px-4 py-8">
+      <div className="container mx-auto max-w-4xl px-4 py-8" data-reveal>
         <Link
           href="/#projects"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-8 transition-colors"
@@ -374,5 +376,6 @@ export default async function ProjectPage({ params }: Props) {
         )}
       </div>
     </div>
+    </PortfolioAnimations>
   )
 }
