@@ -1,11 +1,10 @@
 "use client";
 
 import React from "react";
-import { projectsData, slugifyProject } from "@/constants/projects";
+import { projectsData } from "@/constants/projects";
 import Project from "./Project";
 import BlurFade from "../magicui/blur-fade";
 import { useI18n } from "@/locales/client";
-import Link from "next/link";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -15,7 +14,7 @@ const Projects = () => {
     <section id="projects" aria-label="Tomdieu Ivan's Projects" className="py-12">
       <div className="space-y-8">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
-          <div className="space-y-2">
+          <div data-reveal className="space-y-2">
             <span className="text-xs font-semibold uppercase tracking-widest text-blue-500">
               {t("projects.badge")}
             </span>
@@ -35,10 +34,9 @@ const Projects = () => {
               delay={BLUR_FADE_DELAY * 12 + index * 0.04}
               inView
             >
-              <Link href={"/projects/"+slugifyProject(project.title)}>
-
-              <Project project={project} />
-              </Link>
+              <div data-reveal className="h-full">
+                <Project project={project} />
+              </div>
             </BlurFade>
           ))}
         </div>
