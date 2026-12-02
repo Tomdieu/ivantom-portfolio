@@ -58,7 +58,7 @@ const ContactSection = () => {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-150 bg-blue-500/10 dark:bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
       
       <div className="relative z-10 px-8 sm:px-16 flex flex-col lg:flex-row gap-16 items-center justify-between">
-        <div className="space-y-8 max-w-xl flex-1">
+        <div data-reveal className="space-y-8 max-w-xl flex-1">
           <BlurFade delay={BLUR_FADE_DELAY * 16}>
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-blue-500/10 dark:bg-blue-500/20 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-sm font-medium mb-6 shadow-sm">
               <span className="relative flex h-2.5 w-2.5">
@@ -84,27 +84,29 @@ const ContactSection = () => {
         <div className="w-full lg:w-auto flex flex-col gap-5 min-w-[320px] sm:min-w-100">
           {contactMethods.map(({ icon: Icon, title, value, href, color, shadow, borderHover, iconColor }, idx) => (
             <BlurFade key={title} delay={BLUR_FADE_DELAY * 17 + idx * 0.06}>
-              <Link
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className={`group flex items-center justify-between p-5 rounded-2xl bg-white dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${shadow} ${borderHover} backdrop-blur-md`}
-              >
-                <div className="flex items-center gap-5">
-                  <div className={`flex items-center justify-center w-14 h-14 rounded-xl bg-linear-to-br ${color} shadow-lg group-hover:scale-105 transition-transform duration-300`}>
-                    <Icon className={`w-6 h-6 ${iconColor || "text-white"}`} />
+              <div data-reveal>
+                <Link
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className={`group flex items-center justify-between p-5 rounded-2xl bg-white dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${shadow} ${borderHover} backdrop-blur-md`}
+                >
+                  <div className="flex items-center gap-5">
+                    <div className={`flex items-center justify-center w-14 h-14 rounded-xl bg-linear-to-br ${color} shadow-lg group-hover:scale-105 transition-transform duration-300`}>
+                      <Icon className={`w-6 h-6 ${iconColor || "text-white"}`} />
+                    </div>
+                    <div>
+                      <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">{title}</p>
+                      <p className="font-semibold text-slate-900 dark:text-white text-base group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        {value}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">{title}</p>
-                    <p className="font-semibold text-slate-900 dark:text-white text-base group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      {value}
-                    </p>
+                  <div className="w-10 h-10 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 transition-colors">
+                    <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transform group-hover:translate-x-1 transition-all duration-300" />
                   </div>
-                </div>
-                <div className="w-10 h-10 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center justify-center group-hover:bg-blue-50 dark:group-hover:bg-blue-900/30 transition-colors">
-                  <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transform group-hover:translate-x-1 transition-all duration-300" />
-                </div>
-              </Link>
+                </Link>
+              </div>
             </BlurFade>
           ))}
         </div>
