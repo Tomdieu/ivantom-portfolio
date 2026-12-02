@@ -1,31 +1,23 @@
-import { useState, useEffect } from 'react';
+import { useCallback, useSyncExternalStore } from 'react';
 
 // Define the hook
 export const useMediaQuery = (query: string): boolean => {
-  // Use useState to manage the media query match state
-  const [matches, setMatches] = useState<boolean>(false);
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      const mediaQueryList = window.matchMedia(query);
+      mediaQueryList.addEventListener('change', onChange);
 
-  useEffect(() => {
-    // Create a MediaQueryList object
-    const mediaQueryList = window.matchMedia(query);
+      return () => {
+        mediaQueryList.removeEventListener('change', onChange);
+      };
+    },
+    [query]
+  );
 
-    // Callback function to update the state when the media query match changes
-    const handleChange = () => {
-      setMatches(mediaQueryList.matches);
-    };
+  const getSnapshot = useCallback(
+    () => window.matchMedia(query).matches,
+    [query]
+  );
 
-    // Add an event listener for changes to the media query match
-    mediaQueryList.addEventListener('change', handleChange);
-
-    // Set the initial match state
-    setMatches(mediaQueryList.matches);
-
-    // Clean up the event listener on unmount
-    return () => {
-      mediaQueryList.removeEventListener('change', handleChange);
-    };
-  }, [query]); // Re-evaluate the effect when the query changes
-
-  // Return the current match state
-  return matches;
+  return useSyncExternalStore(subscribe, getSnapshot, () => false);
 };
