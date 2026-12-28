@@ -11,6 +11,7 @@ import PortfolioAnimations from "@/components/portfolio-animations"
 import JoyFundCaseStudy from "@/components/_case_studies/JoyFundCaseStudy"
 import ClassConnectCaseStudy from "@/components/_case_studies/ClassConnectCaseStudy"
 import OngolaPhoneCaseStudy from "@/components/_case_studies/OngolaPhoneCaseStudy"
+import JanutSimulatorCaseStudy from "@/components/_case_studies/JanutSimulatorCaseStudy"
 import { GitHubLogoIcon } from "@radix-ui/react-icons"
 
 type Props = {
@@ -293,7 +294,9 @@ export default async function ProjectPage({ params }: Props) {
           Back to Projects
         </Link>
 
-        {slug === "joyfund" ? (
+        {slug === "janut-simulator" ? (
+          <JanutSimulatorCaseStudy />
+        ) : slug === "joyfund" ? (
           <JoyFundCaseStudy />
         ) : slug === "classconnect" ? (
           <ClassConnectCaseStudy />

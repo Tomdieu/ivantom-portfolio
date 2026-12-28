@@ -56,6 +56,53 @@ export { slugify as slugifyProject }
 
 export const projectsData: ProjectType[] = [
   {
+    title: "Janut Simulator",
+    description:
+      "A visual flow and system logic modeler that actually runs your diagram. Build actors, branches, loops, parallel forks, HTTP calls and data stores on a canvas, then step through each token while variables, ledgers and invariants update live. A custom discrete-event engine powers 9 node types, 4 diagram styles and 6 preset architectures — with compressed share links, 1080p WebM recording, JSON import/export and AI-generated scenes.",
+    tags: [
+      {
+        label: "React 19",
+        icon: <DiReact size={16} />,
+      },
+      {
+        label: "TypeScript",
+        icon: <DiJavascript1 size={16} />,
+      },
+      {
+        label: "Vite",
+      },
+      {
+        label: "Tailwind CSS",
+      },
+      {
+        label: "Zustand",
+      },
+      {
+        label: "Simulation Engine",
+      },
+      {
+        label: "Clerk",
+      },
+      {
+        label: "Supabase",
+      },
+    ],
+    image: "/janut.png",
+    dates: "Mar 2026 - Present",
+    links: [
+      {
+        label: "Github",
+        href: "https://github.com/Tomdieu/Janut-simulator",
+        icon: <GitHubLogoIcon />,
+      },
+      {
+        label: "Preview",
+        href: "https://janut-simulator.vercel.app",
+        icon: <Globe size={16} />,
+      },
+    ],
+  },
+  {
     title: "NameGen",
     description:
       "A combinatoric letter permutations & phonetic name generator designed to create unique combination of words and names from the alphabet with customizable slot constraints, batch controls, and flow modes.",
