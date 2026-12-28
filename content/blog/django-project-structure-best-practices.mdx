@@ -1,0 +1,225 @@
+---
+title: "Django Project Structure: Best Practices for a Production-Ready Guide"
+description: "A comprehensive guide to structuring a Django project for production, covering app organization, settings, static files, URLs, testing, and deployment. Improve maintainability, scalability, and SEO friendliness."
+date: "2026-12-28"
+tags: ["Django", "Python", "Web Development", "Best Practices", "Production", "SEO"]
+author: "Tomdieu Ivan"
+---
+
+Building a Django project that survives scale, team growth, and long-term maintenance requires more than just getting the app running. In this guide, we’ll walk through a battle-tested directory layout, configuration habits, and deployment tips that keep your codebase clean, secure, and search-engine friendly.
+
+## Why Structure Matters
+
+A well-organized project hierarchy:
+
+- **Reduces cognitive load** for new developers.
+- **Enables horizontal scaling** and easier CI/CD pipelines.
+- **Improves SEO** by keeping URL patterns clean, static assets versioned, and metadata predictable.
+
+## Recommended Directory Layout
+
+Below is the layout we’ll reference throughout this guide:
+
+```
+myproject/
+├── manage.py
+├── config/
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── wsgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── __pycache__/
+├── apps/
+│   ├── __init__.py
+│   ├── core/
+│   │   ├── __init__.py
+│   │   ├── models.py
+│   │   ├── views.py
+│   │   ├── urls.py
+│   │   ├── admin.py
+│   │   └── tests.py
+│   ├── users/
+│   │   ├── __init__.py
+│   │   ├── models.py
+│   │   ├── views.py
+│   │   ├── urls.py
+│   │   ├── admin.py
+│   │   └── tests.py
+│   └── blog/
+│       ├── __init__.py
+│       ├── models.py
+│       ├── views.py
+│       ├── urls.py
+│       ├── admin.py
+│       └── tests.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── docker-compose.yml (optional)
+└── README.md
+```
+
+### Key Conventions
+
+| Folder / File | Purpose |
+|---|---|
+| `config/` | Project‑level configuration (settings, URLs, WSGI/ASGI entry points). Keep it thin; avoid putting app‑specific logic here. |
+| `apps/` | All reusable ** Django apps ** live here. Each app is self‑contained (models, views, urls, admin, tests). |
+| `manage.py` | Standard Django entry point – no modifications needed. |
+| `.env.example` | Template environment variables (committed to repo) to help teammates set up local environments. |
+| `requirements.txt` | Pinned dependencies for reproducibility. |
+| `docker-compose.yml` | Optional, for containerized development/deployment. |
+
+## 1. Settings: Base/Production Split
+
+Never commit secrets. Use environment variables and a multi‑file settings strategy.
+
+```python
+# config/settings/base.py
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+DEBUG = os.getenv("DJANGO_DEBUG", "False") == "True"
+
+ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "").split(",")
+```
+
+```python
+# config/settings/production.py
+from .base import *
+
+# Override only what changes in production
+DEBUG = False
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "").split(",")
+# Add database, caching, static files config specific to production
+```
+
+**SEO tip:** In production, set `SECURE_SSL_REDIRECT = True`, `SESSION_COOKIE_SECURE = True`, and `CSRF_COOKIE_SECURE = True`. These not only protect users but also signal to search engines that your site serves over HTTPS.
+
+## 2. Apps: One Feature per App
+
+Keep each Django app focused on a single capability (e.g., `users`, `blog`, `comments`). This separation makes:
+
+- **URL routing** clearer (`blog/urls.py`, `users/urls.py`).
+- **Template namespacing** unambiguous (`blog/base.html` vs `users/base.html`).
+- **Testing** isolated (each app has its own `tests.py`).
+
+Example `apps/blog/urls.py`:
+
+```python
+from django.urls import path
+from . import views
+
+app_name = "blog"
+
+urlpatterns = [
+    path("", views.post_list, name="post_list"),
+    path("<slug:slug>/", views.post_detail, name="post_detail"),
+]
+```
+
+## 3. URLs: Predictable, SEO‑Friendly Patterns
+
+- Use **slugs** for blog posts, product pages, etc.
+- Keep URLs **short** and **descriptive**.
+- Avoid deep nesting (> 3 levels) if possible.
+- Add `name=` to every `path()` for reverse lookups.
+
+```python
+# config/urls.py
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("blog/", include("apps.blog.urls", namespace="blog")),
+    path("users/", include("apps.users.urls", namespace="users")),
+]
+```
+
+**SEO note:** When you generate sitemaps (via `django-sitemap` or manually), ensure every canonical URL is included and that duplicate content is handled with `{% canonical %}` or proper `link rel="canonical"` tags.
+
+## 4. Static Files & Media
+
+- Store **CSS/JS/images** in each app’s `static/<app_name>/` directory.
+- Use `STATICFILES_STORAGE = "compressor.storage.CompressorStaticFilesStorage"` (or `ManifestStaticFilesStorage`) for cache‑busting in production.
+- Serve `MEDIA_ROOT` through a dedicated CDN or Nginx in production.
+
+```python
+# config/settings/base.py
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
+# Production‑only storage
+if not DEBUG:
+    STATICFILES_STORAGE = "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
+```
+
+## 5. Database & Migrations
+
+- **One migration per app** (`apps/<app_name>/migrations/`).
+- Run `python manage.py makemigrations` and `python manage.py migrate` as part of your CI pipeline.
+- Pin the Django version and database driver in `requirements.txt`.
+
+## 6. Testing
+
+- Write **unit tests** in each app’s `tests.py`.
+- Use `pytest-django` for richer assertions.
+- Coverage target: ≥80% on critical paths (auth, API endpoints, SEO middleware).
+
+```python
+# apps/blog/tests.py
+from django.test import TestCase
+from .models import Post
+
+class PostModelTest(TestCase):
+    def test_published_manager(self):
+        Post.objects.create(title="Hello", slug="hello", status=Post.Status.PUBLISHED)
+        self.assertEqual(Post.published.count(), 1)
+```
+
+## 7. Deployment Checklist
+
+| Item | Why it matters for SEO |
+|---|---|
+| **HTTPS everywhere** | Search engines prioritize secure sites. |
+| **Robots.txt** | Control crawl budget; block admin/private paths. |
+| **Sitemap.xml** | Help search engines discover your pages. |
+| **Structured data** (JSON‑LD) | Enhance rich results for articles, products, etc. |
+| **Fast load times** | Core Web Vitals affect ranking. Use `django-compressor`, optimize images, enable caching. |
+
+## 8. SEO‑Friendly Middleware (Optional)
+
+Add a small middleware that injects canonical links and Open Graph tags for every response:
+
+```python
+# config/middleware.py
+class SeoMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        # Inject <link rel="canonical"> if not already present
+        if not response.has_header("Content-Location"):
+            # simple example – customize per request
+            pass
+        return response
+```
+
+Add it to `MIDDLEWARE` in settings.
+
+## Conclusion
+
+A disciplined project structure pays off in maintainability, team onboarding, and yes – **SEO**. By keeping apps focused, using environment‑based settings, and paying attention to URL patterns, static asset handling, and deployment hardening, you’ll have a Django codebase that scales gracefully and ranks well.
+
+*Happy coding, and may your URLs be ever clean and your pages ever indexable!*
+
+---
+*If you found this guide helpful, check out my [Projects](/en/projects) to see how I architect full‑stack applications.*
