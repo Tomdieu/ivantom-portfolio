@@ -522,7 +522,7 @@ export default async function RootLayout({
         />
       </head>
 
-      <body className="">
+      <body className="" suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
