@@ -222,6 +222,12 @@ export default async function RootLayout({
               "worksFor": [
                 {
                   "@type": "Organization",
+                  "name": "MiGroup",
+                  "url": "https://www.mediaintelligence.fr/",
+                  "logo": "https://ivantomdieu.vercel.app/migroup.jpeg"
+                },
+                {
+                  "@type": "Organization",
                   "name": "Durable Impact",
                   "url": "https://durableimpact.org/",
                   "logo": "https://ivantomdieu.vercel.app/durable-impact-logo.png"
@@ -245,6 +251,18 @@ export default async function RootLayout({
                 }
               ],
               "workExperience": [
+                {
+                  "@type": "WorkExperience",
+                  "name": "Software Engineer",
+                  "description": "Building and maintaining modern, scalable software solutions, developing web applications and backend services, and collaborating with cross-functional teams.",
+                  "startDate": "2026-12",
+                  "endDate": "",
+                  "employerName": "MiGroup",
+                  "workLocation": {
+                    "@type": "Place",
+                    "name": "Yaoundé, Cameroon"
+                  }
+                },
                 {
                   "@type": "WorkExperience",
                   "name": "Backend Engineer",

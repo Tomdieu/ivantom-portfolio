@@ -1,5 +1,16 @@
 export const experiencesEn = [
     {
+        company: "MiGroup",
+        href: "https://www.mediaintelligence.fr/",
+        badges: ["Full-time"],
+        location: "Yaoundé",
+        title: "Software Engineer",
+        logoUrl: "./migroup.jpeg",
+        start: "Dec 2026",
+        end: "Present",
+        description: "Building and maintaining modern, scalable software solutions. \\n• Developing web applications and backend services with a focus on performance and reliability. \\n• Collaborating with cross-functional teams to design and ship new features. \\n• Contributing to code reviews, testing, and continuous improvement of engineering practices."
+    },
+    {
         company: "LocalHost Academy",
         href: "https://localhost-academy.com/",
         badges: ["Part-time"],
@@ -57,6 +68,17 @@ export const experiencesEn = [
 ];
 
 export const experiencesFr = [
+    {
+        company: "MiGroup",
+        href: "https://www.mediaintelligence.fr/",
+        badges: ["Temps plein"],
+        location: "Yaoundé",
+        title: "Ingénieur Logiciel",
+        logoUrl: "./migroup.jpeg",
+        start: "Déc 2026",
+        end: "Présent",
+        description: "Conception et maintenance de solutions logicielles modernes et évolutives. \\n• Développement d'applications web et de services backend axés sur la performance et la fiabilité. \\n• Collaboration avec des équipes interfonctionnelles pour concevoir et livrer de nouvelles fonctionnalités. \\n• Contribution aux revues de code, aux tests et à l'amélioration continue des pratiques d'ingénierie."
+    },
     {
         company: "LocalHost Academy",
         href: "https://localhost-academy.com/",
