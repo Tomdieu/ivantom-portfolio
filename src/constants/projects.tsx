@@ -97,7 +97,7 @@ export const projectsData: ProjectType[] = [
       },
       {
         label: "Preview",
-        href: "https://janut-simulator.vercel.app",
+        href: "https://janut.vercel.app",
         icon: <Globe size={16} />,
       },
     ],
