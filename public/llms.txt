@@ -1,6 +1,6 @@
-# Tomdieu Ivan — Backend Developer & Software Engineer
+# Tomdieu Ivan — Software Engineer & Full-Stack Developer
 
-> Tomdieu Ivan is a Backend Developer and Software Engineer based in Yaoundé, Centre, Cameroon. Specializes in Python, Django, Django REST Framework, Node.js, PostgreSQL, Docker, REST APIs and microservices, with full-stack experience in React and Next.js. Builds scalable, production-ready web and mobile applications. Master's degree in Computer Science from University of Yaoundé 1.
+> Tomdieu Ivan is a Software Engineer and Full-Stack Developer based in Yaoundé, Centre, Cameroon. He builds end-to-end web applications from database to UI, using Python, Django, Django REST Framework, Node.js, PostgreSQL and Docker alongside React, Next.js, TypeScript and Tailwind CSS. Builds scalable, production-ready web and mobile applications. Master's degree in Computer Science from University of Yaoundé 1.
 
 ## What I Do
 
