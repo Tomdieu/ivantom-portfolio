@@ -1,6 +1,6 @@
-# Tomdieu Ivan — Senior Full Stack Software Engineer
+# Tomdieu Ivan — Backend Developer & Software Engineer
 
-> Full Stack Software Developer based in Yaoundé, Cameroon. Specializes in Django, React, and Next.js. Builds scalable, production-ready web and mobile applications. Master's degree in Computer Science from University of Yaoundé 1.
+> Tomdieu Ivan is a Backend Developer and Software Engineer based in Yaoundé, Centre, Cameroon. Specializes in Python, Django, Django REST Framework, Node.js, PostgreSQL, Docker, REST APIs and microservices, with full-stack experience in React and Next.js. Builds scalable, production-ready web and mobile applications. Master's degree in Computer Science from University of Yaoundé 1.
 
 ## What I Do
 
@@ -16,12 +16,12 @@ I architect and build end-to-end digital products — from backend APIs and data
 ## Key Projects
 
 - **JoyFund** — Mobile-first healthcare crowdfunding platform digitizing Cameroon's Njangi solidarity culture. Django + Next.js + MTN MoMo/Orange Money integration.
-- **Fiducia** — Cloud-based digital trust book and notary SaaS platform for legal document management.
-- **MamaBrave** — Mental health crisis intervention app for women, featuring anonymous help-seeking, safety planning, and community support.
-- **Mentora** — Next.js-based e-learning platform with Stripe payments and multi-role dashboards.
-- **Prestige Properties** — Real estate property listing platform with Django + Next.js.
-- **Hestia** — AI-powered energy management system for monitoring and optimizing power usage.
-- **Njangi** — Group savings and lending platform inspired by Cameroon's Njangi tradition.
+- **ClassConnect** — Adaptive e-learning platform with a hybrid Django 5 + Django REST Framework + Next.js architecture, live classrooms and MTN/Orange Money payments.
+- **OngolaPhone** — Digital storefront for a phone seller in Yaoundé, built with React, Vite and Django REST Framework.
+- **Wikiculture** — Cameroonian cultural heritage platform built with Django REST Framework, Next.js and Kubernetes.
+- **Trixly** — All-in-one productivity tool for freelancers and teams, built with Next.js and Prisma.
+- **NvChat** — Real-time chat application with group chats, posts, likes and comments, built with Django REST Framework and TypeScript.
+- **Durable Impact Academy** — High-performance e-learning platform built with Next.js and a headless CMS.
 
 ## Experience
 
@@ -40,6 +40,7 @@ I architect and build end-to-end digital products — from backend APIs and data
 - Email: ivan.tomdieu@gmail.com
 - GitHub: https://github.com/Tomdieu
 - LinkedIn: https://www.linkedin.com/in/tomdieuivan/
+- YouTube: https://www.youtube.com/channel/UCqkkqlqY2WXx7gVmFe7htuQ
 - Twitter: https://twitter.com/IvanTomdieu
 
 ## Languages
