@@ -135,7 +135,7 @@ export const janutContentEn: JanutContent = {
   projectName: "Janut Simulator",
   tagline:
     "A visual flow and system logic modeler that doesn't just draw your system — it runs it. Build actors, branches, loops and ledgers on a canvas, then step through every token and watch state, balances and invariants change live.",
-  statusBadge: "Live — janut-simulator.vercel.app · Active since March 2026",
+  statusBadge: "Live — janut.vercel.app · Active since March 2026",
   tags: [
     "Developer Tools",
     "Simulation",
@@ -144,7 +144,7 @@ export const janutContentEn: JanutContent = {
     "Visual Programming",
     "Web App",
   ],
-  liveUrl: "https://janut-simulator.vercel.app",
+  liveUrl: "https://janut.vercel.app",
   githubUrl: "https://github.com/Tomdieu/Janut-simulator",
   heroImage: "/janut.png",
   role: "Founder, Product Designer & Full-Stack Engineer",
@@ -548,7 +548,7 @@ export const janutContentFr: JanutContent = {
   projectName: "Janut Simulator",
   tagline:
     "Un modeleur visuel de flux et de logique système qui ne se contente pas de dessiner votre système — il l'exécute. Construisez acteurs, branches, boucles et registres sur un canevas, puis parcourez chaque jeton en observant l'état, les soldes et les invariants évoluer en direct.",
-  statusBadge: "En ligne — janut-simulator.vercel.app · En développement actif depuis mars 2026",
+  statusBadge: "En ligne — janut.vercel.app · En développement actif depuis mars 2026",
   tags: [
     "Outils Développeur",
     "Simulation",
@@ -557,7 +557,7 @@ export const janutContentFr: JanutContent = {
     "Programmation Visuelle",
     "Application Web",
   ],
-  liveUrl: "https://janut-simulator.vercel.app",
+  liveUrl: "https://janut.vercel.app",
   githubUrl: "https://github.com/Tomdieu/Janut-simulator",
   heroImage: "/janut.png",
   role: "Fondateur, Designer Produit & Ingénieur Full-Stack",
