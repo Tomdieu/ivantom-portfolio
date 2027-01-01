@@ -39,12 +39,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const ogImage = `${siteUrl}/ti.png`;
 
   const title = isFr
-    ? "Tomdieu Ivan | Backend Developer & Software Engineer à Yaoundé, Cameroun"
-    : "Tomdieu Ivan | Backend Developer & Software Engineer in Yaoundé, Cameroon";
+    ? "Tomdieu Ivan | Software Engineer & Full-Stack Developer à Yaoundé, Cameroun"
+    : "Tomdieu Ivan | Software Engineer & Full-Stack Developer in Yaoundé, Cameroon";
 
   const description = isFr
-    ? "Tomdieu Ivan est Backend Developer et Software Engineer basé à Yaoundé, Centre, Cameroun. Il conçoit des API REST et microservices scalables avec Python, Django, Django REST Framework, Node.js, PostgreSQL et Docker. Diplômé de l'Université de Yaoundé 1, disponible pour des missions freelance et en CDI."
-    : "Tomdieu Ivan is a Backend Developer and Software Engineer based in Yaoundé, Centre, Cameroon. He builds scalable REST APIs and microservices with Python, Django, Django REST Framework, Node.js, PostgreSQL and Docker. Master's graduate from the University of Yaoundé 1, available for freelance and contract work.";
+    ? "Tomdieu Ivan est Software Engineer et Full-Stack Developer basé à Yaoundé, Centre, Cameroun. Il conçoit des applications full-stack, de la base de données UI/UX en passant par les APIs backend, avec Python, Django, Django REST Framework, Node.js, PostgreSQL et Docker. Diplômé de l'Université de Yaoundé 1, disponible pour des missions freelance et en CDI."
+    : "Tomdieu Ivan is a Software Engineer and Full-Stack Developer based in Yaoundé, Centre, Cameroon. He builds full-stack web applications from database to UI, using Python, Django, Django REST Framework, Node.js, PostgreSQL and Docker. Master's graduate from the University of Yaoundé 1, available for freelance and contract work.";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -54,13 +54,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     },
     description,
     keywords: [
-      "Backend Developer Yaoundé",
-      "Software Engineer Cameroun",
-      "Tomdieu Ivan",
-      "Backend Developer Cameroon",
       "Software Engineer Yaoundé",
-      "Développeur Backend Yaoundé",
-      "Ingénieur Logiciel Cameroun",
+      "Full-Stack Developer Cameroon",
+      "Tomdieu Ivan",
+      "Frontend Developer Yaoundé",
+      "Backend Developer Cameroon",
+      "Software Engineer Cameroun",
+      "Full Stack Developer Yaoundé",
+      "Développeur Full-Stack Cameroun",
+      "Développeur Frontend Yaoundé",
       "Python Developer",
       "Django Developer",
       "Django REST Framework",
@@ -69,7 +71,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       "Docker",
       "REST API",
       "Microservices",
-      "Full-Stack Developer",
+      "Web Development",
       "Freelance Developer Cameroon",
       "Tomdieu Ivan portfolio",
     ],
@@ -260,7 +262,7 @@ export default async function RootLayout({
         "name": "Who is Tomdieu Ivan?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Tomdieu Ivan (TOMDIEU TCHADIEUKO IVAN GOTTFRIED) is a Backend Developer and Software Engineer based in Yaoundé, Centre, Cameroon. He holds a Master's degree in Computer Science from the University of Yaoundé 1 and has 4+ years of experience building scalable web applications and APIs with Python, Django, Django REST Framework, Node.js, PostgreSQL and Docker. He currently works as a Backend Engineer at Durable Impact.",
+          "text": "Tomdieu Ivan (TOMDIEU TCHADIEUKO IVAN GOTTFRIED) is a Software Engineer and Full-Stack Developer based in Yaoundé, Centre, Cameroon. He holds a Master's degree in Computer Science from the University of Yaoundé 1 and has 4+ years of experience building end-to-end web applications and APIs with Python, Django, Django REST Framework, Node.js, PostgreSQL and Docker. He currently works as a Software Engineer at Durable Impact.",
         },
       },
       {
@@ -268,7 +270,7 @@ export default async function RootLayout({
         "name": "What technologies does Tomdieu Ivan specialize in?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Tomdieu Ivan specializes in Python, Django and Django REST Framework for backend development, Node.js, REST API design and microservices, PostgreSQL databases, Docker containerization, and React and Next.js for frontend development.",
+          "text": "Tomdieu Ivan specializes in full-stack web development, covering both frontend and backend. He builds responsive user interfaces with React, Next.js and TypeScript, and develops robust backends with Python, Django, Django REST Framework, Node.js, PostgreSQL and Docker, including REST APIs and microservices.",
         },
       },
       {
