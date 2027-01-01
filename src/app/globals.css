@@ -174,3 +174,87 @@
     visibility: hidden;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Project detail page — engineering drawing sheet world                */
+/* ------------------------------------------------------------------ */
+.ds {
+  --ds-paper: 44 30% 95%;
+  --ds-panel: 44 30% 98%;
+  --ds-ink: 220 25% 12%;
+  --ds-soft: 220 12% 38%;
+  --ds-rule: 220 10% 74%;
+  --ds-rule-strong: 220 16% 46%;
+  --ds-accent: 224 72% 45%;
+  --ds-grid: 220 30% 45% / 0.085;
+  background-color: hsl(var(--ds-paper));
+  background-image:
+    linear-gradient(to right, hsl(var(--ds-grid)) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--ds-grid)) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: hsl(var(--ds-ink));
+}
+
+.dark .ds {
+  --ds-paper: 220 32% 8%;
+  --ds-panel: 220 28% 11%;
+  --ds-ink: 210 30% 93%;
+  --ds-soft: 215 16% 64%;
+  --ds-rule: 215 22% 24%;
+  --ds-rule-strong: 215 20% 44%;
+  --ds-accent: 214 90% 66%;
+  --ds-grid: 214 60% 60% / 0.09;
+}
+
+.ds-rule {
+  border-color: hsl(var(--ds-rule));
+}
+.ds-rule-strong {
+  border-color: hsl(var(--ds-rule-strong));
+}
+.ds-soft {
+  color: hsl(var(--ds-soft));
+}
+.ds-panel {
+  background-color: hsl(var(--ds-panel));
+}
+.ds-accent {
+  color: hsl(var(--ds-accent));
+}
+.ds-accent-bg {
+  background-color: hsl(var(--ds-accent));
+}
+.ds-ink-bg {
+  background-color: hsl(var(--ds-ink));
+}
+.ds-ink-text {
+  color: hsl(var(--ds-ink));
+}
+.ds-paper-text {
+  color: hsl(var(--ds-paper));
+}
+
+.ds-intro {
+  animation: ds-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ds-intro-2 {
+  animation-delay: 0.08s;
+}
+
+@keyframes ds-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-intro,
+  .ds-intro-2 {
+    animation: none;
+  }
+}
