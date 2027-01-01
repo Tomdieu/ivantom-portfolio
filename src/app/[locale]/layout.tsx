@@ -8,6 +8,7 @@ import Footer from "@/components/footer";
 import { Analytics } from "@vercel/analytics/react";
 import { projectsData } from "@/constants/projects";
 import { I18nProviderClient } from '@/locales/client';
+import { JsonLd, personJsonLd } from "@/components/JsonLd";
 
 const poppins = localFont({
   src: [
@@ -29,26 +30,59 @@ const poppins = localFont({
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  const canonicalUrl = `https://ivantomdieu.vercel.app/${locale}`;
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://ivantomdieu.vercel.app"
+  ).replace(/\/$/, "");
+  const normalizedLocale = locale === "fr" ? "fr" : "en";
+  const isFr = normalizedLocale === "fr";
+  const canonicalUrl = `${siteUrl}/${normalizedLocale}`;
+  const ogImage = `${siteUrl}/ti.png`;
+
+  const title = isFr
+    ? "Tomdieu Ivan | Backend Developer & Software Engineer à Yaoundé, Cameroun"
+    : "Tomdieu Ivan | Backend Developer & Software Engineer in Yaoundé, Cameroon";
+
+  const description = isFr
+    ? "Tomdieu Ivan est Backend Developer et Software Engineer basé à Yaoundé, Centre, Cameroun. Il conçoit des API REST et microservices scalables avec Python, Django, Django REST Framework, Node.js, PostgreSQL et Docker. Diplômé de l'Université de Yaoundé 1, disponible pour des missions freelance et en CDI."
+    : "Tomdieu Ivan is a Backend Developer and Software Engineer based in Yaoundé, Centre, Cameroon. He builds scalable REST APIs and microservices with Python, Django, Django REST Framework, Node.js, PostgreSQL and Docker. Master's graduate from the University of Yaoundé 1, available for freelance and contract work.";
 
   return {
-    metadataBase: new URL("https://ivantomdieu.vercel.app/"),
+    metadataBase: new URL(siteUrl),
     title: {
-      default: "Tomdieu Ivan | Senior Full Stack Software Engineer",
+      default: title,
       template: "%s | Tomdieu Ivan",
     },
-    description: "Tomdieu Ivan is a Senior Full Stack Software Engineer based in Yaoundé, Cameroon with 4+ years of experience building scalable web applications with Django, React, and Next.js. Master's degree in Computer Science from University of Yaoundé 1. Available for freelance and contract work.",
-    keywords: ["Software Engineer Cameroon", "Full Stack Developer", "Django Developer", "Next.js Developer", "React Developer", "AI Engineer", "Robotics Engineer", "Tomdieu Ivan", "Ivan Gottfried", "Développeur Full Stack", "Web Developer"],
-    authors: [{ name: "Tomdieu Ivan", url: "https://github.com/tomdieu" }],
+    description,
+    keywords: [
+      "Backend Developer Yaoundé",
+      "Software Engineer Cameroun",
+      "Tomdieu Ivan",
+      "Backend Developer Cameroon",
+      "Software Engineer Yaoundé",
+      "Développeur Backend Yaoundé",
+      "Ingénieur Logiciel Cameroun",
+      "Python Developer",
+      "Django Developer",
+      "Django REST Framework",
+      "Node.js Developer",
+      "PostgreSQL",
+      "Docker",
+      "REST API",
+      "Microservices",
+      "Full-Stack Developer",
+      "Freelance Developer Cameroon",
+      "Tomdieu Ivan portfolio",
+    ],
+    authors: [{ name: "Tomdieu Ivan", url: `${siteUrl}/` }],
     creator: "Tomdieu Ivan",
     publisher: "Tomdieu Ivan",
     category: "technology",
     alternates: {
       canonical: canonicalUrl,
       languages: {
-        'en': 'https://ivantomdieu.vercel.app/en',
-        'fr': 'https://ivantomdieu.vercel.app/fr',
-        'x-default': 'https://ivantomdieu.vercel.app/en',
+        en: `${siteUrl}/en`,
+        fr: `${siteUrl}/fr`,
+        "x-default": `${siteUrl}/en`,
       },
     },
     robots: {
@@ -64,7 +98,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       },
     },
     verification: {
-      google: "oL_X940seqpUmflSfAjNxmf39DH707nkgHr__ALLx7c"
+      google: "oL_X940seqpUmflSfAjNxmf39DH707nkgHr__ALLx7c",
     },
     icons: [
       {
@@ -79,28 +113,31 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       },
     ],
     openGraph: {
-      title: "Tomdieu Ivan | Senior Full Stack Software Engineer",
-      description: "Tomdieu Ivan is a Senior Full Stack Software Engineer based in Yaoundé, Cameroon with 4+ years of experience building scalable web applications with Django, React, and Next.js.",
+      type: "website",
+      title,
+      description,
       url: canonicalUrl,
       siteName: "Tomdieu Ivan Portfolio",
+      locale: isFr ? "fr_FR" : "en_US",
+      alternateLocale: isFr ? ["en_US"] : ["fr_FR"],
       images: [
         {
-          url: "https://ivantomdieu.vercel.app/ti.png",
-          width: 1200,
-          height: 630,
-          alt: "Tomdieu Ivan - Full Stack Engineer",
+          url: ogImage,
+          width: 1254,
+          height: 1254,
+          alt: "Tomdieu Ivan — Backend Developer & Software Engineer à Yaoundé, Cameroun",
         },
       ],
-      locale: locale === 'fr' ? 'fr_FR' : 'en_US',
-      type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: "Tomdieu Ivan | Senior Full Stack Software Engineer",
-      description: "Senior Full Stack Software Engineer specializing in Django, React, and Next.js. Building scalable digital products from Yaoundé, Cameroon.",
+      title,
+      description: isFr
+        ? "Backend Developer & Software Engineer à Yaoundé, Cameroun. API REST, Django, Node.js, PostgreSQL et Docker."
+        : "Backend Developer & Software Engineer in Yaoundé, Cameroon. REST APIs, Django, Node.js, PostgreSQL and Docker.",
       site: "@IvanTomdieu",
       creator: "@IvanTomdieu",
-      images: ["https://ivantomdieu.vercel.app/ti.png"],
+      images: [ogImage],
     },
   };
 }
@@ -167,6 +204,100 @@ export default async function RootLayout({
     })
   }));
 
+  const itemListJsonLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": "https://ivantomdieu.vercel.app/#portfolio",
+    "name": "Tomdieu Ivan - Software Development Portfolio Projects",
+    "description": "A comprehensive portfolio of software development projects by Tomdieu Ivan, showcasing expertise in Django, Node.js, PostgreSQL, Docker, REST APIs, microservices, and full-stack development.",
+    "url": "https://ivantomdieu.vercel.app/",
+    "numberOfItems": workExamples.length,
+    "itemListElement": workExamples.map((project, index) => ({
+      "@type": "ListItem",
+      "position": index + 1,
+      "item": {
+        "@type": "SoftwareApplication",
+        "@id": project["@id"],
+        "name": project.name,
+        "description": project.description,
+        "url": project.url,
+        "image": project.image,
+        "keywords": project.keywords,
+        "dateCreated": project.dateCreated,
+        "programmingLanguage": project.programmingLanguage,
+        "applicationCategory": project.applicationCategory,
+        "operatingSystem": project.operatingSystem,
+        "creator": project.creator,
+        "author": project.author,
+        "codeRepository": project.codeRepository,
+        "downloadUrl": project.downloadUrl,
+      },
+    })),
+  };
+
+  const websiteJsonLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://ivantomdieu.vercel.app/#website",
+    "name": "Tomdieu Ivan — Backend Developer & Software Engineer",
+    "url": "https://ivantomdieu.vercel.app/",
+    "description": "Portfolio of Tomdieu Ivan, a Backend Developer and Software Engineer based in Yaoundé, Cameroon, specializing in Python, Django, Django REST Framework, Node.js, PostgreSQL, Docker, REST APIs and microservices.",
+    "publisher": {
+      "@type": "Person",
+      "@id": "https://ivantomdieu.vercel.app/#person",
+      "name": "Tomdieu Ivan",
+    },
+    "inLanguage": ["en", "fr"],
+  };
+
+  const faqJsonLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://ivantomdieu.vercel.app/#faq",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Who is Tomdieu Ivan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tomdieu Ivan (TOMDIEU TCHADIEUKO IVAN GOTTFRIED) is a Backend Developer and Software Engineer based in Yaoundé, Centre, Cameroon. He holds a Master's degree in Computer Science from the University of Yaoundé 1 and has 4+ years of experience building scalable web applications and APIs with Python, Django, Django REST Framework, Node.js, PostgreSQL and Docker. He currently works as a Backend Engineer at Durable Impact.",
+        },
+      },
+      {
+        "@type": "Question",
+        "name": "What technologies does Tomdieu Ivan specialize in?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tomdieu Ivan specializes in Python, Django and Django REST Framework for backend development, Node.js, REST API design and microservices, PostgreSQL databases, Docker containerization, and React and Next.js for frontend development.",
+        },
+      },
+      {
+        "@type": "Question",
+        "name": "What kind of projects has Tomdieu Ivan built?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tomdieu Ivan has built a range of production applications including JoyFund (healthcare crowdfunding with MTN MoMo integration), ClassConnect (adaptive e-learning platform with Django REST Framework and Next.js), OngolaPhone (e-commerce storefront with Django REST Framework), Wikiculture (Cameroonian cultural heritage platform), and Trixly (freelance productivity tool). His portfolio spans fintech, edtech, culture, e-commerce, and productivity software.",
+        },
+      },
+      {
+        "@type": "Question",
+        "name": "Is Tomdieu Ivan available for freelance work?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, Tomdieu Ivan is available for freelance and contract work. He can be contacted via email at ivan.tomdieu@gmail.com or through LinkedIn at linkedin.com/in/tomdieuivan/.",
+        },
+      },
+      {
+        "@type": "Question",
+        "name": "Where is Tomdieu Ivan based?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tomdieu Ivan is based in Yaoundé, Centre region, Cameroon. He works remotely and has experience with hybrid and fully remote teams across multiple organizations.",
+        },
+      },
+    ],
+  };
+
   return (
     <html
       lang={locale}
@@ -181,363 +312,11 @@ export default async function RootLayout({
             __html: "document.documentElement.classList.add('js');",
           }}
         />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              "@id": "https://ivantomdieu.vercel.app/#person",
-              "name": "TOMDIEU TCHADIEUKO IVAN GOTTFRIED",
-              "givenName": "Ivan Gottfried",
-              "familyName": "Tomdieu Tchadieuko",
-              "alternateName": "Tomdieu Ivan",
-              "description": "Full Stack Software Developer. A passionate Full Stack Software Developer with a proven track record of building scalable and efficient web applications. Skilled in modern technologies, including JavaScript, React.js (2+ years experience), Node.js, and Django (3+ years experience), alongside a strong command of popular frameworks and libraries. Dedicated to crafting maintainable code and delivering impactful digital solutions, with a keen interest in continuous learning and innovation.",
-              "gender": "Male",
-              "nationality": "Cameroonian",
-              "image": {
-                "@type": "ImageObject",
-                "url": "https://ivantomdieu.vercel.app/ti.png",
-                "width": "1200",
-                "height": "630",
-                "caption": "Tomdieu Ivan - Full Stack Developer"
-              },
-              "jobTitle": "Full Stack Software Developer",
-              "url": "https://ivantomdieu.vercel.app/",
-              "sameAs": [
-                "https://www.linkedin.com/in/tomdieuivan/",
-                "https://github.com/Tomdieu",
-                "https://twitter.com/IvanTomdieu"
-              ],
-              "contactPoint": {
-                "@type": "ContactPoint",
-                "contactType": "Work",
-                "email": "ivan.tomdieu@gmail.com"
-              },
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Yaounde",
-                "addressCountry": "Cameroon"
-              },
-              "worksFor": [
-                {
-                  "@type": "Organization",
-                  "name": "MiGroup",
-                  "url": "https://www.mediaintelligence.fr/",
-                  "logo": "https://ivantomdieu.vercel.app/migroup.jpeg"
-                },
-                {
-                  "@type": "Organization",
-                  "name": "Durable Impact",
-                  "url": "https://durableimpact.org/",
-                  "logo": "https://ivantomdieu.vercel.app/durable-impact-logo.png"
-                },
-                {
-                  "@type": "Organization",
-                  "name": "Coding Industry Sarl",
-                  "url": "http://coding-industry.com/fr_fr/",
-                  "logo": "https://ivantomdieu.vercel.app/coding-industry.png"
-                },
-                {
-                  "@type": "Organization",
-                  "name": "Sciences de la Professionnalisation",
-                  "url": "https://esso-idp.com/",
-                  "logo": "https://ivantomdieu.vercel.app/esso-idp.jpg"
-                },
-                {
-                  "@type": "Organization",
-                  "name": "Revolution Travel & Services",
-                  "url": "https://www.facebook.com/p/Revolution-Travel-Services-100064125607997/"
-                }
-              ],
-              "workExperience": [
-                {
-                  "@type": "WorkExperience",
-                  "name": "Software Engineer",
-                  "description": "Building and maintaining modern, scalable software solutions, developing web applications and backend services, and collaborating with cross-functional teams.",
-                  "startDate": "2026-12",
-                  "endDate": "",
-                  "employerName": "MiGroup",
-                  "workLocation": {
-                    "@type": "Place",
-                    "name": "Yaoundé, Cameroon"
-                  }
-                },
-                {
-                  "@type": "WorkExperience",
-                  "name": "Backend Engineer",
-                  "description": "Led backend architecture and infrastructure development, architected highly scalable RESTful APIs utilizing Django Rest Framework, and optimized database queries with Celery/Redis.",
-                  "startDate": "2026-01",
-                  "endDate": "",
-                  "employerName": "Durable Impact",
-                  "workLocation": {
-                    "@type": "Place",
-                    "name": "Hybrid / Remote"
-                  }
-                },
-                {
-                  "@type": "WorkExperience",
-                  "name": "Backend Developer",
-                  "description": "Full Stack Developer specializing in building comprehensive full-stack applications. Key responsibilities include crafting and maintaining scalable server-side logic using Django and creating dynamic user interfaces with Next.js and React.",
-                  "startDate": "2024-06",
-                  "endDate": "2026-01",
-                  "employerName": "Coding Industry Sarl",
-                  "workLocation": {
-                    "@type": "Place",
-                    "name": "Remote"
-                  }
-                },
-                {
-                  "@type": "WorkExperience",
-                  "name": "Fullstack Developer",
-                  "startDate": "2023-08",
-                  "endDate": "",
-                  "employerName": "Sciences de la Professionnalisation",
-                  "workLocation": {
-                    "@type": "Place",
-                    "name": "Remote"
-                  }
-                },
-                {
-                  "@type": "WorkExperience",
-                  "name": "Travel Consultant",
-                  "description": "Responsible for booking and selling airline tickets.",
-                  "startDate": "2024-09",
-                  "endDate": "",
-                  "employerName": "Revolution Travel & Services",
-                  "workLocation": {
-                    "@type": "Place",
-                    "name": "Ngousso, Cameroon"
-                  }
-                }
-              ],
-              "alumniOf": [
-                {
-                  "@type": "EducationalOrganization",
-                  "name": "University of Yaounde 1",
-                  "url": "https://uy1.uninet.cm/",
-                  "logo": "https://ivantomdieu.vercel.app/uy1.png"
-                }
-              ],
-              "hasCredential": [
-                {
-                  "@type": "EducationalOccupationalCredential",
-                  "name": "Master 2 in Computer Science",
-                  "credentialCategory": "Master's Degree",
-                  "dateCreated": "2025-11",
-                  "validFrom": "2023-10",
-                  "educationalLevel": "Graduate",
-                  "recognizedBy": {
-                    "@type": "EducationalOrganization",
-                    "name": "University of Yaounde 1"
-                  }
-                },
-                {
-                  "@type": "EducationalOccupationalCredential",
-                  "name": "Bachelor Degree in Computer Science (Software Engineering)",
-                  "credentialCategory": "Bachelor's Degree",
-                  "dateCreated": "2023-07",
-                  "validFrom": "2020-10",
-                  "educationalLevel": "Undergraduate",
-                  "recognizedBy": {
-                    "@type": "EducationalOrganization",
-                    "name": "University of Yaounde 1"
-                  }
-                },
-                {
-                  "@type": "EducationalOccupationalCredential",
-                  "name": "GCE Advanced Level",
-                  "credentialCategory": "High School",
-                  "dateCreated": "2020-06",
-                  "validFrom": "2019-09",
-                  "recognizedBy": {
-                    "@type": "EducationalOrganization",
-                    "name": "Government Bilingual High School Yaounde"
-                  }
-                },
-                {
-                  "@type": "EducationalOccupationalCredential",
-                  "name": "GCE Ordinary Level",
-                  "credentialCategory": "Middle School",
-                  "dateCreated": "2018-06",
-                  "validFrom": "2017-09",
-                  "recognizedBy": {
-                    "@type": "EducationalOrganization",
-                    "name": "Government Bilingual High School Yaounde"
-                  }
-                }
-              ],
-              "knowsAbout": [
-                "Full Stack Development",
-                "Web Application Architecture", 
-                "API Development",
-                "Cloud Computing",
-                "Software Engineering",
-                "Model Driven Architecture",
-                "Eclipse Modeling Framework",
-                "ATL Transformation",
-                "Figma to React Conversion",
-                "Travel Booking Systems",
-                "Recruitment Platforms",
-                "Educational Technology",
-                "Mobile Money Applications",
-                "Chat Applications",
-                "Cultural Heritage Platforms"
-              ],
-              "skills": [
-                {
-                  "@type": "DefinedTerm",
-                  "name": "Frontend Development",
-                  "termCode": "frontend",
-                  "inDefinedTermSet": {
-                    "@type": "DefinedTermSet",
-                    "name": "Technical Skills"
-                  }
-                },
-                {
-                  "@type": "DefinedTerm",
-                  "name": "Backend Development",
-                  "termCode": "backend",
-                  "inDefinedTermSet": {
-                    "@type": "DefinedTermSet",
-                    "name": "Technical Skills"
-                  }
-                },
-                {
-                  "@type": "DefinedTerm",
-                  "name": "DevOps & Database",
-                  "termCode": "devops",
-                  "inDefinedTermSet": {
-                    "@type": "DefinedTermSet",
-                    "name": "Technical Skills"
-                  }
-                },
-                {
-                  "@type": "DefinedTerm",
-                  "name": "Other Skills",
-                  "termCode": "other",
-                  "inDefinedTermSet": {
-                    "@type": "DefinedTermSet",
-                    "name": "Technical Skills"
-                  }
-                }
-              ],
-              "workExample": workExamples
-            })
-          }}
-        />
-        
-        {/* Additional schema for project portfolio as ItemList */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ItemList",
-              "@id": "https://ivantomdieu.vercel.app/#portfolio",
-              "name": "Tomdieu Ivan - Software Development Portfolio Projects",
-              "description": "A comprehensive portfolio of software development projects by TOMDIEU TCHADIEUKO IVAN GOTTFRIED, showcasing expertise in Django, React, Model Driven Architecture, and full-stack development.",
-              "url": "https://ivantomdieu.vercel.app/",
-              "numberOfItems": workExamples.length,
-              "itemListElement": workExamples.map((project, index) => ({
-                "@type": "ListItem",
-                "position": index + 1,
-                "item": {
-                  "@type": "SoftwareApplication",
-                  "@id": project["@id"],
-                  "name": project.name,
-                  "description": project.description,
-                  "url": project.url,
-                  "image": project.image,
-                  "keywords": project.keywords,
-                  "dateCreated": project.dateCreated,
-                  "programmingLanguage": project.programmingLanguage,
-                  "applicationCategory": project.applicationCategory,
-                  "operatingSystem": project.operatingSystem,
-                  "creator": project.creator,
-                  "author": project.author,
-                  "codeRepository": project.codeRepository,
-                  "downloadUrl": project.downloadUrl
-                }
-              }))
-            })
-          }}
-        />
-
-        {/* WebSite schema with search action */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "WebSite",
-              "@id": "https://ivantomdieu.vercel.app/#website",
-              "name": "Tomdieu Ivan — Full Stack Software Engineer",
-              "url": "https://ivantomdieu.vercel.app/",
-              "description": "Portfolio of Tomdieu Ivan, a Senior Full Stack Software Engineer specializing in Django, React, and Next.js, based in Yaoundé, Cameroon.",
-              "publisher": {
-                "@type": "Person",
-                "@id": "https://ivantomdieu.vercel.app/#person",
-                "name": "TOMDIEU TCHADIEUKO IVAN GOTTFRIED"
-              },
-              "inLanguage": ["en", "fr"]
-            })
-          }}
-        />
-
-        {/* FAQPage schema for common queries */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "FAQPage",
-              "@id": "https://ivantomdieu.vercel.app/#faq",
-              "mainEntity": [
-                {
-                  "@type": "Question",
-                  "name": "Who is Tomdieu Ivan?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Tomdieu Ivan (TOMDIEU TCHADIEUKO IVAN GOTTFRIED) is a Senior Full Stack Software Engineer based in Yaoundé, Cameroon. He holds a Master's degree in Computer Science from University of Yaoundé 1 and has 4+ years of experience building scalable web applications with Django, React, and Next.js. He currently works as a Backend Engineer at Durable Impact."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "What technologies does Tomdieu Ivan specialize in?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Tomdieu Ivan specializes in Django and Django REST Framework for backend development, React and Next.js for frontend, TypeScript, Python, Docker for containerization, PostgreSQL and MongoDB for databases, and Celery with Redis for task queues and caching."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "What kind of projects has Tomdieu Ivan built?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Tomdieu Ivan has built a range of production applications including JoyFund (healthcare crowdfunding with MTN MoMo integration), Fiducia (digital trust book for notaries), MamaBrave (mental health crisis intervention app), Mentora (e-learning platform with Stripe), and Hestia (AI-powered energy management system). His portfolio includes 22+ projects spanning fintech, healthtech, edtech, and real estate."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Is Tomdieu Ivan available for freelance work?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Yes, Tomdieu Ivan is available for freelance and contract work. He can be contacted via email at ivan.tomdieu@gmail.com or through LinkedIn at linkedin.com/in/tomdieuivan/."
-                  }
-                },
-                {
-                  "@type": "Question",
-                  "name": "Where is Tomdieu Ivan based?",
-                  "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "Tomdieu Ivan is based in Yaoundé, Cameroon. He works remotely and has experience with hybrid and fully remote teams across multiple organizations."
-                  }
-                }
-              ]
-            })
-          }}
-        />
+        {/* Structured data (Schema.org JSON-LD) */}
+        <JsonLd data={{ ...personJsonLd, workExample: workExamples }} />
+        <JsonLd data={itemListJsonLd} />
+        <JsonLd data={websiteJsonLd} />
+        <JsonLd data={faqJsonLd} />
       </head>
 
       <body className="" suppressHydrationWarning>
