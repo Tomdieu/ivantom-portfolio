@@ -10,9 +10,14 @@ export const personJsonLd: Record<string, unknown> = {
   alternateName: "TOMDIEU TCHADIEUKO IVAN GOTTFRIED",
   givenName: "Ivan Gottfried",
   familyName: "Tomdieu Tchadieuko",
-  jobTitle: ["Backend Developer", "Software Engineer", "Full-Stack Developer"],
+  jobTitle: [
+    "Software Engineer",
+    "Full-Stack Developer",
+    "Frontend Developer",
+    "Backend Developer",
+  ],
   description:
-    "Tomdieu Ivan is a Backend Developer and Software Engineer based in Yaoundé, Centre, Cameroon. He builds scalable REST APIs and microservices with Python, Django, Django REST Framework, Node.js, PostgreSQL and Docker. Master's graduate from the University of Yaoundé 1.",
+    "Tomdieu Ivan is a Software Engineer and Full-Stack Developer based in Yaoundé, Centre, Cameroon. He builds end-to-end web applications across both frontend and backend, using React, Next.js, TypeScript and Tailwind CSS alongside Python, Django, Django REST Framework, Node.js, PostgreSQL and Docker. Master's graduate from the University of Yaoundé 1.",
   url: `${SITE_URL}/`,
   email: "ivan.tomdieu@gmail.com",
   image: {
@@ -20,7 +25,7 @@ export const personJsonLd: Record<string, unknown> = {
     url: `${SITE_URL}/ti.png`,
     width: 1254,
     height: 1254,
-    caption: "Tomdieu Ivan — Backend Developer & Software Engineer",
+    caption: "Tomdieu Ivan — Software Engineer & Full-Stack Developer",
   },
   address: {
     "@type": "PostalAddress",
@@ -37,6 +42,16 @@ export const personJsonLd: Record<string, unknown> = {
     },
   ],
   knowsAbout: [
+    "Full-Stack Development",
+    "Frontend Development",
+    "Backend Development",
+    "JavaScript",
+    "TypeScript",
+    "React",
+    "Next.js",
+    "HTML5",
+    "CSS3",
+    "Tailwind CSS",
     "Python",
     "Django",
     "Django REST Framework",
