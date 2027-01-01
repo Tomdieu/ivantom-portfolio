@@ -302,11 +302,6 @@ export const janutContentEn: JanutContent = {
 
   flowTypes: [
     {
-      name: "Process flowchart",
-      description:
-        "Classic step-by-step business or software logic with decisions, loops and parallel paths.",
-    },
-    {
       name: "Swimlane",
       description:
         "Cross-functional flows where lanes assign each node to a team, role or system owner.",
